@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$L(x)=\\sum_{n\\ge 1}\\sum_{k=0}^{n}\\binom{n}{k}^{k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).$$",
+      "id": "a181070-logarithm",
+      "lean_fragment": "noncomputable def A181070.logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (k + 1) / (n : ℚ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$. The logarithm has zero constant term, so the formal exponential is defined degree by degree and $A(0)=1$.",
+      "id": "a181070-formal-exponential",
+      "lean_fragment": "noncomputable def A181070.series : PowerSeries ℚ :=\n  PowerSeries.subst A181070.logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every ordinary coefficient of $A(x)$, including its constant coefficient, is an integer. Explicitly, prove\n$$\\forall m\\in\\mathbb{N},\\quad \\exists z\\in\\mathbb{Z},\\quad [x^m]A(x)=\\iota(z).$$",
+      "id": "a181070-all-degree-integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A181070.series = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88a41a8b6e612321e2f5a0e7ddcea2dec67253f6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete A181070 integrality conjecture using the finite diagonal n+k=m of the original double sum and the ordinary formal exponential over the rationals. The quantifier includes degree zero.",
+      "credit": "Paul D. Hanna proposed the conjecture on October 2, 2010 in OEIS A181070 revision 1. The Name and first Comments line are retained in revision 11. TrureTuring subsequently proved the full assertion in HannaA181070Integrality.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Hanna asks whether the ordinary exponential of the specified rational binomial-power logarithm has integer coefficients in every degree, despite the denominators in the logarithm and exponential.",
+      "statement": "Define the formal power series\n$$L(x)=\\sum_{n\\ge 1}\\sum_{k=0}^{n}\\binom{n}{k}^{k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).$$\nShow that every ordinary coefficient of $A(x)$, including its constant coefficient, is an integer. Explicitly, prove\n$$\\forall m\\in\\mathbb{N},\\quad \\exists z\\in\\mathbb{Z},\\quad [x^m]A(x)=\\iota(z).$$",
+      "title": "Hanna’s integrality conjecture for OEIS A181070"
+    },
+    "zh": {
+      "contribution": "目标用原双重求和的有限对角线 n+k=m 和有理数域上的普通形式指数表达 A181070 的完整整系数猜想。量词包含零次项。",
+      "credit": "Paul D. Hanna 于 2010 年 10 月 2 日在 OEIS A181070 第 1 版提出猜想。第 11 版保留 Name 栏与 Comments 栏首句。TrureTuring 随后在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 HannaA181070Integrality.result 中证明完整命题。",
+      "motivation": "Hanna 询问带有分母的指定二项式系数幂对数级数经形式指数运算后，是否在每个次数上都得到整数系数。",
+      "statement": "定义形式幂级数\n$$L(x)=\\sum_{n\\ge 1}\\sum_{k=0}^{n}\\binom{n}{k}^{k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).$$\n证明 $A(x)$ 的每个普通系数都是整数，包括常数项。具体而言，证明\n$$\\forall m\\in\\mathbb{N},\\quad \\exists z\\in\\mathbb{Z},\\quad [x^m]A(x)=\\iota(z).$$",
+      "title": "Hanna 的 OEIS A181070 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091906-2449-HannaA181070Integrality",
+  "review_scope": {
+    "boundary_cases": "Degree zero has empty positive-index diagonal, so L(0)=0 and exp(L)(0)=1. For positive degrees the n=0 branch contributes zero, and the endpoints k=0 and k=n are included. Integer witnesses may depend on m.",
+    "correspondence": {
+      "conclusion": "For every natural degree m there exists an integer z whose rational cast is the ordinary coefficient of degree m of the formal exponential.",
+      "correspondence": "Every source summand at degree m occurs exactly in the stated finite diagonal, since n+k=m forces n≤m. Ordinary formal exponential is substitution into the series exp with coefficients 1/j!. The frozen target is definitionally equal to the pinned TrureTuring logarithm, A and claim.",
+      "definitions": "A181070.logarithm groups the double sum by ordinary degree m. Finset.range (m+1) permits n=0 through m but the condition 0 < n excludes zero. Finset.range (n+1) gives exactly 0 ≤ k ≤ n. The condition n+k=m selects the monomial degree. Nat.choose is the ordinary binomial coefficient, cast to ℚ before taking the power k+1 and dividing by n. PowerSeries.subst uses the logarithm as the inner series and PowerSeries.exp ℚ as the outer series.",
+      "hypotheses": "The series is formal over ℚ. The logarithm has zero constant coefficient since no positive n with natural k satisfies n+k=0. Each degree receives finitely many terms. There are no further restrictions on the degree or any analytic convergence hypotheses.",
+      "reviewer": "site-review-g3EyOZPlRVCeb9Vpt6kNs_2UQuTOlrlPYdP8ThYLomM",
+      "scope": "The entire A181070 assertion is represented. The nearby power k formula is explicitly reported nonintegral in the same OEIS entry and has degree-six coefficient 45/2. A181074 and A181078 use unbounded k and binomial coefficient C(n+k-1,k), with powers k+1 and n+k-1 respectively. A181080 uses C(n,k)^(n-k+1). These three each have distinct hypotheses/formulas and separate numbered records.",
+      "source_statement": "OEIS A181070 revision 11, Name (%N): A(x) = exp( Sum_{n>=1} (Sum_{k=0..n} C(n,k)^(k+1)*x^k)*x^n/n ). The first Comments line (%C) says “Conjecture: this sequence consists entirely of integers.” Offset (%O) is 0,3. Revision 1 attributes the same conjecture to Paul D. Hanna on October 2, 2010."
+    },
+    "dependencies": "The target depends on the three stated Mathlib imports. The submitted solution imports the same frozen Target and D5.S1.Recurrence.Algebraic.HannaA181070Integrality at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. Its result has the same full proposition and its proof calls integralGeneric with the binomial divisibility and scaled congruence facts.",
+    "domains": "Natural indices and powers, rational formal series and coefficients, integer witnesses embedded in ℚ.",
+    "nonvacuity": "All natural degrees are admitted unconditionally. Exact rational computation gives the first seven ordinary coefficients 1,1,2,4,8,23,88, agreeing with the OEIS examples.",
+    "preparer": "site-publication-88a41a8b6e612321e2f5a0e7ddcea2dec67253f6",
+    "reviewer": "site-review-g3EyOZPlRVCeb9Vpt6kNs_2UQuTOlrlPYdP8ThYLomM",
+    "source_sha256": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544",
+    "target_digest": "1ae9aea454dc9ccbf7faecc64d9813d40d27aeb2efdb901f85cfd34682aff925"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181070, Name (%N), first Comments line (%C), Offset (%O), and Author (%A).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A181070 in 2010. The TrureTuring project proves the full assertion in D5.S1.Recurrence.Algebraic.HannaA181070Integrality.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "88a41a8b6e612321e2f5a0e7ddcea2dec67253f6",
+    "sha256": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544"
+  },
+  "source_digest": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544",
+  "sources": {
+    "README.md": {
+      "sha256": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen scoped BigOperators\n\n/-- The logarithm in OEIS A181070, with its terms grouped by total degree. -/\nnoncomputable def A181070.logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (k + 1) / (n : ℚ)\n        else 0\n\n/-- The ordinary formal exponential of the logarithm. -/\nnoncomputable def A181070.series : PowerSeries ℚ :=\n  PowerSeries.subst A181070.logarithm (PowerSeries.exp ℚ)\n\n/-- Hanna's integrality conjecture for OEIS A181070. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A181070.series = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "1ae9aea454dc9ccbf7faecc64d9813d40d27aeb2efdb901f85cfd34682aff925"
+  },
+  "target_id": "proposition"
+}
