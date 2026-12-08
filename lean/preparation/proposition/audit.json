@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero has empty positive-index diagonal, so L(0)=0 and exp(L)(0)=1. For positive degrees the n=0 branch contributes zero, and the endpoints k=0 and k=n are included. Integer witnesses may depend on m.",
+      "clause": "a181070-logarithm",
+      "conclusion": "For every natural degree m there exists an integer z whose rational cast is the ordinary coefficient of degree m of the formal exponential.",
+      "definitions": "A181070.logarithm groups the double sum by ordinary degree m. Finset.range (m+1) permits n=0 through m but the condition 0 < n excludes zero. Finset.range (n+1) gives exactly 0 ≤ k ≤ n. The condition n+k=m selects the monomial degree. Nat.choose is the ordinary binomial coefficient, cast to ℚ before taking the power k+1 and dividing by n. PowerSeries.subst uses the logarithm as the inner series and PowerSeries.exp ℚ as the outer series.",
+      "dependencies": "The target depends on the three stated Mathlib imports. The submitted solution imports the same frozen Target and D5.S1.Recurrence.Algebraic.HannaA181070Integrality at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. Its result has the same full proposition and its proof calls integralGeneric with the binomial divisibility and scaled congruence facts.",
+      "hypotheses": "The series is formal over ℚ. The logarithm has zero constant coefficient since no positive n with natural k satisfies n+k=0. Each degree receives finitely many terms. There are no further restrictions on the degree or any analytic convergence hypotheses.",
+      "nonvacuity": "All natural degrees are admitted unconditionally. Exact rational computation gives the first seven ordinary coefficients 1,1,2,4,8,23,88, agreeing with the OEIS examples.",
+      "quantifiers": "For every natural degree m, the sum includes every eligible natural n and k, with n≥1, k≤n and n+k=m.",
+      "scope_and_credit": "The entire A181070 assertion is represented. The nearby power k formula is explicitly reported nonintegral in the same OEIS entry and has degree-six coefficient 45/2. A181074 and A181078 use unbounded k and binomial coefficient C(n+k-1,k), with powers k+1 and n+k-1 respectively. A181080 uses C(n,k)^(n-k+1). These three each have distinct hypotheses/formulas and separate numbered records. The original conjecture and its 2010 date are credited to Paul D. Hanna, and the subsequent pinned formal proof to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has empty positive-index diagonal, so L(0)=0 and exp(L)(0)=1. For positive degrees the n=0 branch contributes zero, and the endpoints k=0 and k=n are included. Integer witnesses may depend on m.",
+      "clause": "a181070-formal-exponential",
+      "conclusion": "For every natural degree m there exists an integer z whose rational cast is the ordinary coefficient of degree m of the formal exponential.",
+      "definitions": "A181070.logarithm groups the double sum by ordinary degree m. Finset.range (m+1) permits n=0 through m but the condition 0 < n excludes zero. Finset.range (n+1) gives exactly 0 ≤ k ≤ n. The condition n+k=m selects the monomial degree. Nat.choose is the ordinary binomial coefficient, cast to ℚ before taking the power k+1 and dividing by n. PowerSeries.subst uses the logarithm as the inner series and PowerSeries.exp ℚ as the outer series.",
+      "dependencies": "The target depends on the three stated Mathlib imports. The submitted solution imports the same frozen Target and D5.S1.Recurrence.Algebraic.HannaA181070Integrality at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. Its result has the same full proposition and its proof calls integralGeneric with the binomial divisibility and scaled congruence facts.",
+      "hypotheses": "The series is formal over ℚ. The logarithm has zero constant coefficient since no positive n with natural k satisfies n+k=0. Each degree receives finitely many terms. There are no further restrictions on the degree or any analytic convergence hypotheses.",
+      "nonvacuity": "All natural degrees are admitted unconditionally. Exact rational computation gives the first seven ordinary coefficients 1,1,2,4,8,23,88, agreeing with the OEIS examples.",
+      "quantifiers": "The ordinary formal exponential is defined for the complete rational power series in all degrees.",
+      "scope_and_credit": "The entire A181070 assertion is represented. The nearby power k formula is explicitly reported nonintegral in the same OEIS entry and has degree-six coefficient 45/2. A181074 and A181078 use unbounded k and binomial coefficient C(n+k-1,k), with powers k+1 and n+k-1 respectively. A181080 uses C(n,k)^(n-k+1). These three each have distinct hypotheses/formulas and separate numbered records. The original conjecture and its 2010 date are credited to Paul D. Hanna, and the subsequent pinned formal proof to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has empty positive-index diagonal, so L(0)=0 and exp(L)(0)=1. For positive degrees the n=0 branch contributes zero, and the endpoints k=0 and k=n are included. Integer witnesses may depend on m.",
+      "clause": "a181070-all-degree-integrality",
+      "conclusion": "For every natural degree m there exists an integer z whose rational cast is the ordinary coefficient of degree m of the formal exponential.",
+      "definitions": "A181070.logarithm groups the double sum by ordinary degree m. Finset.range (m+1) permits n=0 through m but the condition 0 < n excludes zero. Finset.range (n+1) gives exactly 0 ≤ k ≤ n. The condition n+k=m selects the monomial degree. Nat.choose is the ordinary binomial coefficient, cast to ℚ before taking the power k+1 and dividing by n. PowerSeries.subst uses the logarithm as the inner series and PowerSeries.exp ℚ as the outer series.",
+      "dependencies": "The target depends on the three stated Mathlib imports. The submitted solution imports the same frozen Target and D5.S1.Recurrence.Algebraic.HannaA181070Integrality at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. Its result has the same full proposition and its proof calls integralGeneric with the binomial divisibility and scaled congruence facts.",
+      "hypotheses": "The series is formal over ℚ. The logarithm has zero constant coefficient since no positive n with natural k satisfies n+k=0. Each degree receives finitely many terms. There are no further restrictions on the degree or any analytic convergence hypotheses.",
+      "nonvacuity": "All natural degrees are admitted unconditionally. Exact rational computation gives the first seven ordinary coefficients 1,1,2,4,8,23,88, agreeing with the OEIS examples.",
+      "quantifiers": "The target states ∀ m : ℕ, ∃ z : ℤ, with no premises and a degree-dependent witness.",
+      "scope_and_credit": "The entire A181070 assertion is represented. The nearby power k formula is explicitly reported nonintegral in the same OEIS entry and has degree-six coefficient 45/2. A181074 and A181078 use unbounded k and binomial coefficient C(n+k-1,k), with powers k+1 and n+k-1 respectively. A181080 uses C(n,k)^(n-k+1). These three each have distinct hypotheses/formulas and separate numbered records. The original conjecture and its 2010 date are credited to Paul D. Hanna, and the subsequent pinned formal proof to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0800aa2a42561d7fa16d3a0d815525ecddcfd0f2e607f926741870de692cb22e",
+  "repository": "lean4human/L4H-20261208-091906-2449-HannaA181070Integrality",
+  "reviewer_operation": "site-review-g3EyOZPlRVCeb9Vpt6kNs_2UQuTOlrlPYdP8ThYLomM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 1 and the immutable revision 11 OEIS sequence export identify the Name, conjecture, offset and author. Their exact original sum, ordinary formal exponential, and all-degree integrality assertion are each anchored in the frozen manuscript and Target.lean. The contrasting formula and three companion OEIS entries have distinct logarithms. The finite diagonal argument preserves the complete original coefficient in each degree, including zero.",
+  "source_digest": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544",
+  "target_id": "proposition"
+}
