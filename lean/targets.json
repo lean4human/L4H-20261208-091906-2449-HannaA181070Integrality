@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091906-2449-HannaA181070Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the formal power series\n$$L(x)=\\sum_{n\\ge 1}\\sum_{k=0}^{n}\\binom{n}{k}^{k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).$$\nShow that every ordinary coefficient of $A(x)$, including its constant coefficient, is an integer. Explicitly, prove\n$$\\forall m\\in\\mathbb{N},\\quad \\exists z\\in\\mathbb{Z},\\quad [x^m]A(x)=\\iota(z).$$",
+          "title": "Hanna’s integrality conjecture for OEIS A181070",
+          "value": "The conjecture asks whether the binomial powers force cancellation of the denominators from both the factors $1/n$ and the factorials in the formal exponential in every degree."
+        },
+        "zh": {
+          "statement": "定义形式幂级数\n$$L(x)=\\sum_{n\\ge 1}\\sum_{k=0}^{n}\\binom{n}{k}^{k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x)).$$\n证明 $A(x)$ 的每个普通系数都是整数，包括常数项。具体而言，证明\n$$\\forall m\\in\\mathbb{N},\\quad \\exists z\\in\\mathbb{Z},\\quad [x^m]A(x)=\\iota(z).$$",
+          "title": "Hanna 的 OEIS A181070 整系数猜想",
+          "value": "此猜想考察这种二项式系数幂能否在每个次数上消去因子 $1/n$ 与形式指数中阶乘共同产生的分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181070, Name (%N), first Comments line (%C), Offset (%O), and Author (%A).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A181070 in 2010. The TrureTuring project proves the full assertion in D5.S1.Recurrence.Algebraic.HannaA181070Integrality.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "88a41a8b6e612321e2f5a0e7ddcea2dec67253f6",
+        "sha256": "2b0ef1c26275be6cb62d05b57f1dcf8f58e4ed40dc89284c5ca47ea4ac5c8544"
+      },
+      "state": "preparing",
+      "target_digest": "1ae9aea454dc9ccbf7faecc64d9813d40d27aeb2efdb901f85cfd34682aff925"
+    }
+  }
 }
